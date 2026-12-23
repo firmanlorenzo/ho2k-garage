@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'https://ho2k-api.app.hostingin.net/api',
+  baseURL: import.meta.env.VITE_API_URL || 'https://ho2k-api.app.hostingin.net',
   timeout: 15000,
   headers: { 'Content-Type': 'application/json' },
 })
