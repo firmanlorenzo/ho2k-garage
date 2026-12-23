@@ -14,7 +14,7 @@ export default function ImageUploader({ label = 'Foto Gambar', currentImage, onU
 
     setUploading(true);
     try {
-      const res = await api.post('/upload', formData, {
+      const res = await api.post('/api/upload', formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
       const imageUrl = res.data?.data?.url;
