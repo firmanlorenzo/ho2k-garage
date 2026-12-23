@@ -16,6 +16,9 @@ const vehiclesRoutes = require("./routes/vehicles.routes");
 const reviewsRoutes = require("./routes/reviews.routes");
 const notificationsRoutes = require("./routes/notifications.routes");
 const dashboardRoutes = require("./routes/dashboard.routes");
+const uploadRoutes = require("./uploadRoutes");
+const settingsRoutes = require("./settingsRoutes");
+
 
 async function init() {
   const server = Hapi.server({
@@ -27,7 +30,6 @@ async function init() {
         credentials: true,
       },
       validate: {
-        // Tampilkan detail error validasi Joi yang jelas ke client
         failAction: async (request, h, err) => {
           throw err;
         },
@@ -57,6 +59,9 @@ async function init() {
     ...reviewsRoutes,
     ...notificationsRoutes,
     ...dashboardRoutes,
+    ...uploadRoutes,
+        ...settingsRoutes,
+
   ]);
 
   // Tangani error secara konsisten (Joi validation, dll)
@@ -74,7 +79,7 @@ async function init() {
   });
 
   await server.start();
-  console.log(`\n🏍️  HO2K Garage API berjalan di: ${server.info.uri}`);
+  console.log(`\n🚀 HO2K Garage API berjalan di: ${server.info.uri}`);
   console.log(`   Health check: ${server.info.uri}/api/health\n`);
 }
 

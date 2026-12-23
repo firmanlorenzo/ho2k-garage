@@ -7,6 +7,7 @@ const NAV = [
   { to: '/admin/services', icon: '🔧', label: 'Layanan',    roles: ['admin'] },
   { to: '/admin/orders',   icon: '📦', label: 'Pesanan',    roles: ['admin'] },
   { to: '/admin/bookings', icon: '📅', label: 'Booking',    roles: ['admin','mekanik'] },
+  { to: '/admin/settings', icon: '🎨', label: 'Tampilan',   roles: ['admin'] },
 ]
 
 export default function AdminLayout() {

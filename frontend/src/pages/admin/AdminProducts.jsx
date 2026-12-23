@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from 'react'
 import api from '../../lib/api'
 import { Spinner, ConfirmModal } from '../../components/UI'
+import ImageUploader from '../../components/ImageUploader'
+
 import { formatRp } from '../../lib/utils'
 import toast from 'react-hot-toast'
 
@@ -220,12 +222,12 @@ export default function AdminProducts() {
                     className="input" required placeholder="100" />
                 </div>
               </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">URL Gambar</label>
-                <input value={form.image_url}
-                  onChange={e => setForm(f=>({...f,image_url:e.target.value}))}
-                  className="input" placeholder="https://..." type="url" />
-              </div>
+                         <ImageUploader
+             label="Foto Produk"
+             currentImage={form.image_url}
+             onUploadSuccess={(url) => setForm(f => ({ ...f, image_url: url }))}
+           />
+  
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
                 <textarea value={form.description}

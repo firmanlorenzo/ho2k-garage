@@ -19,16 +19,20 @@ export default function HomePage() {
   const [products, setProducts] = useState([])
   const [services, setServices] = useState([])
   const [loading,  setLoading]  = useState(true)
+    const [settings, setSettings] = useState({})
 
-  useEffect(() => {
+    useEffect(() => {
     Promise.all([
       api.get('/api/products?limit=8&sort=terlaris'),
       api.get('/api/services'),
-    ]).then(([pRes, sRes]) => {
+      api.get('/api/settings'),
+    ]).then(([pRes, sRes, setRes]) => {
       setProducts(pRes.data.data.items)
       setServices(sRes.data.data.slice(0, 3))
+      setSettings(setRes.data?.data || {})
     }).finally(() => setLoading(false))
   }, [])
+
 
   return (
     <div>
@@ -67,7 +71,12 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-          <div className="text-[160px] select-none hidden md:block">🏍️</div>
+                {settings.hero_image_url ? (
+         <img src={settings.hero_image_url} alt="HO2K Garage" className="w-full max-w-md rounded-2xl shadow-2xl object-cover" />
+       ) : (
+         <div className="text-[160px] select-none hidden md:block">🏍️</div>
+       )}
+
         </div>
       </section>
 

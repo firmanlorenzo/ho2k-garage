@@ -24,6 +24,8 @@ import AdminProducts   from './pages/admin/AdminProducts'
 import AdminServices   from './pages/admin/AdminServices'
 import AdminOrders     from './pages/admin/AdminOrders'
 import AdminBookings   from './pages/admin/AdminBookings'
+import AdminSettings   from './pages/admin/AdminSettings'
+
 
 export default function App() {
   return (
@@ -63,6 +65,7 @@ export default function App() {
             <Route path="services" element={<AdminServices />} />
             <Route path="orders"   element={<AdminOrders />} />
             <Route path="bookings" element={<AdminBookings />} />
+            
           </Route>
 
           {/* ── 404 fallback ── */}
