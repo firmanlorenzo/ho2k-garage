@@ -91,6 +91,31 @@ export default function AdminSettings() {
             onUploadSuccess={(url) => setForm({ ...form, logo_url: url })}
           />
         </div>
+     <div className="bg-white p-5 rounded-xl border border-gray-100 shadow-sm space-y-4">
+       <h2 className="font-bold text-lg text-gray-800 border-b pb-2">4. Info Footer & Kontak Bengkel</h2>
+       <div>
+         <label className="block text-sm font-medium text-gray-700 mb-1">Deskripsi Singkat Bengkel</label>
+         <textarea className="input resize-none" rows={2} value={form.footer_desc || ''}
+           onChange={(e) => setForm({ ...form, footer_desc: e.target.value })} />
+       </div>
+       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+         <div>
+           <label className="block text-sm font-medium text-gray-700 mb-1">Alamat / Kota</label>
+           <input className="input" value={form.contact_address || ''}
+             onChange={(e) => setForm({ ...form, contact_address: e.target.value })} />
+         </div>
+         <div>
+           <label className="block text-sm font-medium text-gray-700 mb-1">No. HP / WhatsApp</label>
+           <input className="input" value={form.contact_phone || ''}
+             onChange={(e) => setForm({ ...form, contact_phone: e.target.value })} />
+         </div>
+         <div>
+           <label className="block text-sm font-medium text-gray-700 mb-1">Email Bengkel</label>
+           <input className="input" value={form.contact_email || ''}
+             onChange={(e) => setForm({ ...form, contact_email: e.target.value })} />
+         </div>
+       </div>
+     </div>
 
         <button type="submit" disabled={saving} className="btn-primary px-8 py-3 text-base">
           {saving ? 'Menyimpan...' : '💾 Simpan Semua Perubahan'}
