@@ -37,7 +37,17 @@ export default function HomePage() {
   return (
     <div>
       {/* ── Hero ── */}
-      <section className="bg-gradient-to-br from-gray-900 via-gray-800 to-orange-900 text-white">
+      <section
+  className="relative bg-gradient-to-br from-gray-900 via-gray-800 to-orange-950 text-white py-16 bg-cover bg-center"
+  style={
+    settings.hero_image_url
+      ? {
+          backgroundImage: `linear-gradient(rgba(17, 24, 39, 0.78), rgba(17, 24, 39, 0.85)), url(${settings.hero_image_url})`,
+        }
+      : undefined
+  }
+>
+
         <div className="max-w-7xl mx-auto px-4 py-20 flex flex-col md:flex-row items-center gap-10">
           <div className="flex-1">
             <span className="text-orange-400 font-semibold text-sm uppercase tracking-wider">
