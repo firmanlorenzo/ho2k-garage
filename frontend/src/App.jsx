@@ -65,7 +65,9 @@ export default function App() {
             <Route path="services" element={<AdminServices />} />
             <Route path="orders"   element={<AdminOrders />} />
             <Route path="bookings" element={<AdminBookings />} />
-            
+              <Route path="settings" element={<AdminSettings />} />
+
+
           </Route>
 
           {/* ── 404 fallback ── */}
