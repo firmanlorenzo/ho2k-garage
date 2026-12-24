@@ -13,6 +13,9 @@ export default function AdminSettings() {
     promo_subtitle: '',
     promo_image_url: '',
     logo_url: '',
+    hero_rating: '',
+
+
   })
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -57,6 +60,13 @@ export default function AdminSettings() {
             <textarea className="input resize-none" rows={2} value={form.hero_subtitle}
               onChange={(e) => setForm({ ...form, hero_subtitle: e.target.value })} />
           </div>
+                 <div>
+         <label className="block text-sm font-medium text-gray-700 mb-1">Rating Bengkel (Contoh: 4.9★)</label>
+         <input className="input max-w-xs" value={form.hero_rating || ''}
+           onChange={(e) => setForm({ ...form, hero_rating: e.target.value })}
+           placeholder="4.9★" />
+       </div>
+
           <ImageUploader
             label="Gambar Banner Utama"
             currentImage={form.hero_image_url}

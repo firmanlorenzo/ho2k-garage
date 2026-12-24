@@ -73,7 +73,8 @@ export default function HomePage() {
             </div>
             {/* Stats */}
             <div className="flex gap-8 mt-10">
-              {[['8K+','Spare Parts'],['5K+','Pelanggan'],['4.9★','Rating']].map(([v,l]) => (
+             {[[settings.hero_rating || '4.9★', 'Rating']].map(([v, l]) => (
+
                 <div key={l}>
                   <div className="text-2xl font-extrabold text-orange-400">{v}</div>
                   <div className="text-gray-400 text-sm">{l}</div>
