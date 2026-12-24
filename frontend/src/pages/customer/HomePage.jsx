@@ -53,14 +53,14 @@ export default function HomePage() {
             <span className="text-orange-400 font-semibold text-sm uppercase tracking-wider">
               Bengkel Motor Terpercaya
             </span>
-            <h1 className="text-4xl md:text-5xl font-extrabold mt-3 leading-tight">
-              Spare Parts &amp; Servis Motor{' '}
-              <span className="text-orange-400">Terbaik</span>
-            </h1>
-            <p className="text-gray-300 mt-4 text-lg leading-relaxed max-w-lg">
-              Pesan spare parts motor online atau booking servis langsung dari rumah.
-              Mekanik profesional siap membantu!
-            </p>
+                    <h1 className="text-4xl md:text-5xl font-extrabold mt-3 leading-tight">
+           {settings.hero_title || 'Spare Parts & Servis Motor Terbaik'}
+         </h1>
+         <p className="text-gray-300 mt-4 text-lg leading-relaxed max-w-lg">
+           {settings.hero_subtitle ||
+             'Pesan spare parts motor online atau booking servis langsung dari rumah. Mekanik profesional siap membantu!'}
+         </p>
+
             <div className="flex flex-wrap gap-3 mt-8">
               <Link to="/products" className="btn-primary text-base px-6 py-3">
                 🛒 Belanja Sekarang
@@ -81,11 +81,7 @@ export default function HomePage() {
               ))}
             </div>
           </div>
-                {settings.hero_image_url ? (
-         <img src={settings.hero_image_url} alt="HO2K Garage" className="w-full max-w-md rounded-2xl shadow-2xl object-cover" />
-       ) : (
-         <div className="text-[160px] select-none hidden md:block">🏍️</div>
-       )}
+                
 
         </div>
       </section>
