@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+
 import { Link, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import api from '../lib/api'
@@ -45,14 +46,7 @@ export default function LoginPage() {
     <div className="min-h-[80vh] flex items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          {logoUrl && (
-  <img
-    src={logoUrl}
-    alt="Logo HO2K Garage"
-    className="w-20 h-20 mx-auto mb-3 rounded-2xl object-cover shadow-md"
-  />
-)}
-
+          
 
           <h1 className="text-2xl font-bold mt-3">
             <span className="text-orange-500">HO2K</span> Garage
