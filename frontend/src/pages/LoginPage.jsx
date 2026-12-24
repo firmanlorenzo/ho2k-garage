@@ -35,7 +35,12 @@ export default function LoginPage() {
     <div className="min-h-[80vh] flex items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <span className="text-5xl">🏍️</span>
+          <img
+  src="/ho2kgarage.jpeg"
+  alt="Logo HO2K Garage"
+  className="w-20 h-20 mx-auto mb-3 rounded-2xl object-cover shadow-md"
+/>
+
           <h1 className="text-2xl font-bold mt-3">
             <span className="text-orange-500">HO2K</span> Garage
           </h1>
@@ -76,12 +81,7 @@ export default function LoginPage() {
           </p>
 
           {/* Demo hint */}
-          <div className="mt-5 p-3 bg-orange-50 rounded-lg border border-orange-100 text-xs text-gray-600">
-            <p className="font-semibold text-orange-700 mb-1">Akun Demo:</p>
-            <p>👤 Customer: <code>andi@gmail.com</code></p>
-            <p>⚙️ Admin: <code>admin@ho2kgarage.com</code></p>
-            <p>Password: <code>password123</code></p>
-          </div>
+          
         </div>
       </div>
     </div>
