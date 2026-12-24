@@ -2,16 +2,26 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import useAuthStore from '../store/authStore'
 import useCartStore from '../store/cartStore'
+import api from '../lib/api'
 
 export default function Navbar() {
   const { user, logout } = useAuthStore()
   const { itemCount, fetchCart } = useCartStore()
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
+  const [logoUrl, setLogoUrl] = useState('')
 
   useEffect(() => {
     if (user?.role === 'customer') fetchCart()
   }, [user])
+useEffect(() => {
+  api.get('/api/settings').then((res) => {
+    if (res.data?.data?.logo_url) {
+      setLogoUrl(res.data.data.logo_url)
+    }
+  })
+}, [])
+
 
   const handleLogout = () => {
     logout()
@@ -26,7 +36,16 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 font-bold text-xl">
-          <span className="text-2xl">🏍️</span>
+                      {logoUrl ? (
+            <img
+              src={logoUrl}
+              alt="Logo HO2K Garage"
+              className="h-9 w-9 rounded-lg object-cover"
+            />
+          ) : (
+            <span className="text-2xl">🏍️</span>
+          )}
+
           <span className="text-orange-400">HO2K</span>
           <span>Garage</span>
         </Link>
