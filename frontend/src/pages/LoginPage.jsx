@@ -6,6 +6,16 @@ import useAuthStore from '../store/authStore'
 import useCartStore from '../store/cartStore'
 
 export default function LoginPage() {
+    const [logoUrl, setLogoUrl] = useState('')
+
+  useEffect(() => {
+    api.get('/api/settings').then((res) => {
+      if (res.data?.data?.logo_url) {
+        setLogoUrl(res.data.data.logo_url)
+      }
+    })
+  }, [])
+
   const [form, setForm]     = useState({ email: '', password: '' })
   const [loading, setLoading] = useState(false)
   const { setAuth }         = useAuthStore()
@@ -35,11 +45,14 @@ export default function LoginPage() {
     <div className="min-h-[80vh] flex items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <img
-  src="/ho2kgarage.jpeg"
-  alt="Logo HO2K Garage"
-  className="w-20 h-20 mx-auto mb-3 rounded-2xl object-cover shadow-md"
-/>
+          {logoUrl && (
+  <img
+    src={logoUrl}
+    alt="Logo HO2K Garage"
+    className="w-20 h-20 mx-auto mb-3 rounded-2xl object-cover shadow-md"
+  />
+)}
+
 
           <h1 className="text-2xl font-bold mt-3">
             <span className="text-orange-500">HO2K</span> Garage
