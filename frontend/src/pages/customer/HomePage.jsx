@@ -158,7 +158,7 @@ export default function HomePage() {
                   <span className="text-orange-400 font-extrabold text-xl">
                     {formatRp(sv.price)}
                   </span>
-                  <span className="text-gray-500 text-sm">±{sv.duration_minutes} mnt</span>
+                  
                 </div>
                 <Link to="/services"
                   className="mt-3 block text-center btn-primary text-sm">
