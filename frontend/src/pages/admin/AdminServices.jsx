@@ -81,7 +81,7 @@ export default function AdminServices() {
               <div className="mt-3 pt-3 border-t border-gray-50 flex items-center justify-between">
                 <div>
                   <p className="text-xl font-extrabold text-orange-600">{formatRp(s.price)}</p>
-                  <p className="text-xs text-gray-400">±{s.duration_minutes} menit</p>
+             
                 </div>
                 
               </div>
