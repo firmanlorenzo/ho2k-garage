@@ -8,7 +8,7 @@ const CATS = [
   { slug:'', name:'Semua' },
   { slug:'oli-pelumas',   name:'🛢️ Oli & Pelumas' },
   { slug:'aki-pengapian', name:'⚡ Aki & Busi' },
-  { slug:'ban-velg',      name:'🛞 Ban & Velg' },
+  
   { slug:'rem-kopling',   name:'🔴 Rem & Kopling' },
   { slug:'rantai-gear',   name:'⛓️ Rantai' },
   { slug:'filter',        name:'🔧 Filter' },

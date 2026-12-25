@@ -8,7 +8,7 @@ import { formatRp } from '../../lib/utils'
 const CATS = [
   { slug:'oli-pelumas',   icon:'🛢️', name:'Oli & Pelumas' },
   { slug:'aki-pengapian', icon:'⚡', name:'Aki & Busi' },
-  { slug:'ban-velg',      icon:'🛞', name:'Ban & Velg' },
+  
   { slug:'rem-kopling',   icon:'🔴', name:'Rem & Kopling' },
   { slug:'rantai-gear',   icon:'⛓️', name:'Rantai & Gear' },
   { slug:'filter',        icon:'🔧', name:'Filter' },
