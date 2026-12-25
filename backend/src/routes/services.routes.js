@@ -62,15 +62,17 @@ module.exports = [
           price: Joi.number().min(0).required(),
           duration_minutes: Joi.number().integer().min(5).default(30),
           category: Joi.string().max(50).allow("", null),
+          image_url: Joi.string().allow("", null),
+          is_active: Joi.boolean(),
         }),
       },
     },
     handler: async (request, h) => {
-      const { name, description, price, duration_minutes, category } = request.payload;
+      const { name, description, price, duration_minutes, category, image_url } = request.payload;
       const result = await query(
-        `INSERT INTO services (name, description, price, duration_minutes, category)
-         VALUES ($1,$2,$3,$4,$5) RETURNING *`,
-        [name, description || null, price, duration_minutes, category || null]
+        `INSERT INTO services (name, description, price, duration_minutes, category, image_url)
+         VALUES ($1,$2,$3,$4,$5,$6) RETURNING *`,
+        [name, description || null, price, duration_minutes, category || null, image_url || null]
       );
       return h.response(ok(result.rows[0], "Layanan dibuat")).code(201);
     },
@@ -89,6 +91,7 @@ module.exports = [
           price: Joi.number().min(0),
           duration_minutes: Joi.number().integer().min(5),
           category: Joi.string().max(50).allow("", null),
+          image_url: Joi.string().allow("", null),
           is_active: Joi.boolean(),
         }),
       },
@@ -103,9 +106,10 @@ module.exports = [
            price = COALESCE($3, price),
            duration_minutes = COALESCE($4, duration_minutes),
            category = COALESCE($5, category),
-           is_active = COALESCE($6, is_active)
-         WHERE id = $7 RETURNING *`,
-        [f.name, f.description, f.price, f.duration_minutes, f.category, f.is_active, id]
+           image_url = COALESCE($6, image_url),
+           is_active = COALESCE($7, is_active)
+         WHERE id = $8 RETURNING *`,
+        [f.name, f.description, f.price, f.duration_minutes, f.category, f.image_url, f.is_active, id]
       );
       if (result.rowCount === 0) return h.response(fail("Layanan tidak ditemukan")).code(404);
       return h.response(ok(result.rows[0], "Layanan diperbarui")).code(200);

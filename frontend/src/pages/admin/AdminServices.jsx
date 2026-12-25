@@ -2,9 +2,11 @@ import { useState, useEffect } from 'react'
 import api from '../../lib/api'
 import { Spinner, ConfirmModal } from '../../components/UI'
 import { formatRp } from '../../lib/utils'
+import ImageUploader from '../../components/ImageUploader'
 import toast from 'react-hot-toast'
 
-const EMPTY = { name:'', description:'', price:'', duration_minutes:60, category:'', is_active:true }
+const EMPTY = { name:'', description:'', price:'', duration_minutes:60, category:'', image_url:'', is_active:true }
+
 
 export default function AdminServices() {
   const [services, setServices] = useState([])
