@@ -83,9 +83,7 @@ export default function AdminServices() {
                   <p className="text-xl font-extrabold text-orange-600">{formatRp(s.price)}</p>
                   <p className="text-xs text-gray-400">±{s.duration_minutes} menit</p>
                 </div>
-                <div className="text-right text-xs text-gray-400">
-                  ⭐ {Number(s.rating).toFixed(1)} ({s.review_count})
-                </div>
+                
               </div>
               <div className="mt-3 flex gap-2">
                 <button onClick={() => openEdit(s)}
