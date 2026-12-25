@@ -132,14 +132,7 @@ export default function AdminServices() {
                     onChange={e => ch('price', e.target.value)}
                     className="input" required placeholder="150000" />
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Durasi (mnt) <span className="text-red-500">*</span>
-                  </label>
-                  <input type="number" min="5" value={form.duration_minutes}
-                    onChange={e => ch('duration_minutes', e.target.value)}
-                    className="input" required placeholder="60" />
-                </div>
+                
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Kategori</label>
